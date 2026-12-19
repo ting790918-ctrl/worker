@@ -230,9 +230,15 @@ select.vin{text-align:left;width:auto;font-family:'Noto Sans TC',sans-serif}
 .ws-item.on{border-color:var(--accent);background:var(--accent-light);box-shadow:0 0 0 2px rgba(138,109,69,.25)}
 .ws-item svg{display:block;margin:0 auto 4px}
 .ws-center{display:flex;flex-direction:column;min-width:0;min-height:0}
-#ws-canvas{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:12px;background:#F4EEE4;min-height:0}
+#ws-canvas{flex:1;display:flex;overflow:auto;padding:12px;background:#F4EEE4;min-height:0;touch-action:none;-webkit-user-select:none;overscroll-behavior:contain}
 #ws-canvas.armed svg{cursor:copy}
-.ws-stage{position:relative;flex-shrink:0}
+.ws-stage{position:relative;flex-shrink:0;margin:auto}
+.ws-center{position:relative}
+#ws-zoom{position:absolute;top:10px;right:12px;z-index:6;display:flex;align-items:center;gap:2px;background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#ws-zoom button{border:none;background:transparent;width:30px;height:28px;border-radius:14px;font-size:16px;color:var(--accent);cursor:pointer;font-family:inherit}
+#ws-zoom button.fit{width:auto;padding:0 10px;font-size:11.5px}
+#ws-zoom button:hover{background:var(--accent-light)}
+#ws-zoom span{min-width:44px;text-align:center;font-family:'DM Mono',monospace;font-size:11.5px;color:var(--text2)}
 .ws-stage svg{display:block;touch-action:none;user-select:none}
 .ws-stage [data-leaf].drop-on{fill:rgba(184,155,107,.35)!important;stroke:#8A6D45;stroke-width:1.5}
 #ws-mini{position:absolute;display:none;background:#3A2E22;border-radius:7px;gap:2px;padding:3px;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.2)}
@@ -269,6 +275,39 @@ select.vin{text-align:left;width:auto;font-family:'Noto Sans TC',sans-serif}
 .door-dirs button{border:1px solid var(--border2);background:#FFFDF8;border-radius:6px;padding:3px 6px;font-size:12px;color:var(--accent);cursor:pointer;font-family:'DM Mono',monospace;display:flex;flex-direction:column;align-items:center;line-height:1.1;min-width:34px}
 .door-dirs button small{font-size:9px;color:var(--text3)}
 .door-dirs button:hover{border-color:var(--accent)}
+#case-ind{font-size:12px;color:var(--text2);margin-right:4px;white-space:nowrap;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+#case-ind b{color:var(--text)}
+.ci-ok{color:#3B7A3B}.ci-warn{color:#B86E00}
+#case-modal{position:fixed;inset:0;z-index:500;background:rgba(40,30,20,.35);display:none;align-items:flex-start;justify-content:center;padding:6vh 16px}
+#case-modal.on{display:flex}
+.case-box{background:var(--surface);border-radius:14px;width:min(720px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.18);overflow:hidden}
+.case-top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 10px;font-size:16px}
+.case-top span{font-size:12px;color:var(--text3);margin-left:6px}
+.case-x{border:none;background:transparent;font-size:18px;color:var(--text3);cursor:pointer;width:32px;height:32px;border-radius:8px}
+.case-x:hover{background:var(--surface2)}
+.case-tools{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 10px}
+.case-tools button,.case-imp{border:1px solid var(--border2);background:var(--surface);border-radius:8px;padding:7px 12px;font-size:12.5px;color:var(--text);cursor:pointer;font-family:'Noto Sans TC',sans-serif;position:relative}
+.case-tools button:hover,.case-imp:hover{border-color:var(--accent);color:var(--accent)}
+.case-tools button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.case-imp input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.case-q{margin:0 18px 10px;height:36px;padding:0 12px;border:1px solid var(--border2);border-radius:8px;font-size:13px;font-family:'Noto Sans TC',sans-serif;background:var(--surface)}
+.case-q:focus{outline:none;border-color:var(--accent)}
+#case-list{overflow-y:auto;padding:0 18px;flex:1;min-height:120px}
+.case-row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#FFFDF8}
+.case-row.cur{border-color:var(--accent);background:var(--accent-light)}
+.case-main{flex:1;min-width:0;cursor:pointer}
+.case-name{font-weight:600;font-size:14px;color:var(--text)}
+.case-name em{font-style:normal;font-size:11px;color:#fff;background:var(--accent);border-radius:10px;padding:1px 7px;margin-left:4px}
+.case-meta{font-size:11.5px;color:var(--text3);margin-top:3px}
+.case-act{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.case-act button{border:1px solid var(--border2);background:var(--surface);border-radius:6px;padding:4px 9px;font-size:11.5px;cursor:pointer;color:var(--text2);font-family:'Noto Sans TC',sans-serif}
+.case-act button:hover{border-color:var(--accent);color:var(--accent)}
+.case-act button.del:hover{border-color:#B84D00;color:#B84D00}
+.case-empty{text-align:center;color:var(--text3);font-size:13px;padding:30px 0;line-height:1.8}
+.case-note{font-size:11px;color:var(--text3);padding:10px 18px 14px;border-top:1px solid var(--border);margin-top:6px;line-height:1.6}
+#case-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#3A2E22;color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;z-index:600}
+#case-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){#case-ind{display:none}.case-row{flex-wrap:wrap}.case-act{width:100%;justify-content:flex-start}}
 .xp-row{display:grid;grid-template-columns:1.4fr 70px 12px 70px 70px 52px 26px;gap:5px;align-items:center;margin-bottom:5px;font-size:11px;color:var(--text3)}
 .xp-row input,.xp-row select{height:28px;padding:0 6px;border:1px solid var(--border2);border-radius:var(--radius-sm);background:var(--surface);font-size:12px;font-family:'DM Mono',monospace;width:100%}
 </style>
@@ -289,6 +328,9 @@ select.vin{text-align:left;width:auto;font-family:'Noto Sans TC',sans-serif}
       <button id="btn-mm" class="active" onclick="setUnit('mm')">mm</button>
       <button id="btn-cm" onclick="setUnit('cm')">cm</button>
     </div>
+    <span id="case-ind"></span>
+    <button class="btn-outline" onclick="caseModalOpen()">📁 案場</button>
+    <button class="btn-export" style="padding:7px 14px" onclick="caseSave(false)">💾 儲存</button>
     <button class="btn-outline" style="color:var(--text2);border-color:var(--border2)" onclick="clearAll()">🗑 清空</button>
     <button class="btn-outline" onclick="openPrintWindow('board')">📋 才數清單</button>
     <button class="btn-export" onclick="openPrintWindow('wage')">💰 工資清單</button>
@@ -407,11 +449,27 @@ select.vin{text-align:left;width:auto;font-family:'Noto Sans TC',sans-serif}
 </div><!-- /right -->
 </div><!-- /layout -->
 
+<div id="case-modal" onclick="if(event.target===this)caseModalClose()">
+  <div class="case-box">
+    <div class="case-top"><div><b>案場</b> <span id="case-count"></span></div><button class="case-x" onclick="caseModalClose()" aria-label="關閉">✕</button></div>
+    <div class="case-tools">
+      <button class="pri" onclick="caseSave(false)">💾 儲存目前案場</button>
+      <button onclick="caseSave(true)">另存新案場</button>
+      <button onclick="caseNew()">＋ 新案場</button>
+      <span style="flex:1"></span>
+      <button onclick="caseExport()">⬇ 匯出備份</button>
+      <label class="case-imp">⬆ 匯入備份<input type="file" accept=".json,application/json" onchange="caseImport(this.files[0]);this.value=''"></label>
+    </div>
+    <input id="case-q" class="case-q" placeholder="搜尋案場名稱或設計師" oninput="caseModalRender()">
+    <div id="case-list"></div>
+    <div class="case-note">案場存在這台裝置的這個瀏覽器裡。要在平板和電腦之間搬移，或換瀏覽器，請用「匯出備份」把檔案帶過去，再「匯入備份」。</div>
+  </div>
+</div>
 <div id="ws">
   <div id="ws-top"></div>
   <div class="ws-body">
     <div id="ws-lib"></div>
-    <div class="ws-center"><div id="ws-canvas"></div><div id="ws-bar"></div><div id="ws-parts" style="display:none"></div></div>
+    <div class="ws-center"><div id="ws-zoom"></div><div id="ws-canvas"></div><div id="ws-bar"></div><div id="ws-parts" style="display:none"></div></div>
     <div id="ws-props"></div>
   </div>
 </div>
@@ -898,7 +956,7 @@ function renderAll(){renderCabs();renderSummary();}
 
 function renderCabs(){
   const list=document.getElementById('cab-list');
-  const empty=document.getElementById('empty-state');
+  const empty=window._emptyEl||(window._emptyEl=document.getElementById('empty-state'));
   document.getElementById('count-badge').textContent=cabinets.length+' 個';
   if(!cabinets.length){list.innerHTML='';list.appendChild(empty);return;}
   list.innerHTML='';
@@ -1253,7 +1311,8 @@ function buildWagePanel(cab){
 }
 
 function renderSummary(){
-  saveState();
+  if(!CASE.loading)CASE.dirty=true;
+  saveState(); caseIndicator();
   let grandCai=0,grandPcs=0,grandWage=0;
   const caiRows=[],wageRows=[];
   cabinets.forEach(cab=>{
@@ -1448,7 +1507,7 @@ const V_ACC=[
 ];
 const V_DOOR=['外蓋','入柱','推拉','上掀','假門'];
 const V_DRK=['木抽屜','自組木抽屜','BLUM木抽屜','鋁型抽屜'];
-const VW={cid:null,armed:null,showParts:false,selBox:null};
+const VW={cid:null,armed:null,showParts:false,selBox:null,zoom:1};
 
 // 物件庫（小圖 + 文字）
 const ICO={
@@ -2104,7 +2163,7 @@ function vBind(){} // 清單縮圖不需互動
 function wsOpen(cid){
   const c=vCab(cid); if(!c)return;
   if(c.mode!=='visual'){c.mode='visual';patchCabItem(c,'mode');}
-  vEnsure(c); VW.cid=cid; VW.armed=null;
+  vEnsure(c); VW.cid=cid; VW.armed=null; VW.zoom=1;
   VW.scrollY=window.scrollY; window.scrollTo(0,0);
   const ws=document.getElementById('ws'); ws.classList.add('open'); document.body.style.overflow='hidden';
   wsBuildLib(); wsRender();
@@ -2136,8 +2195,11 @@ function wsRender(){
       <button class="btn-outline" style="color:var(--text2);border-color:var(--border2)" onclick="vReset(VW.cid)">清空配置</button>
     </div>`;
   const cv=document.getElementById('ws-canvas');
-  const bw=Math.max(320,cv.clientWidth-24), bh=Math.max(360,cv.clientHeight-24);
+  const z=VW.zoom||1, sl=cv.scrollLeft, st=cv.scrollTop;
+  const bw=Math.max(320,cv.clientWidth-24)*z, bh=Math.max(360,cv.clientHeight-24)*z;
   cv.innerHTML=vDraw(c,{w:bw,h:bh},true);
+  cv.scrollLeft=sl; cv.scrollTop=st;
+  wsBindZoom(); wsZoomUI();
   cv.classList.toggle('armed',!!VW.armed);
   wsBindCanvas(c); wsMini(c);
   document.getElementById('ws-props').innerHTML=wsProps(c);
@@ -2171,6 +2233,7 @@ function wsBindCanvas(c){
   svg.addEventListener('pointerdown',e=>{
     const t=e.target, ds=t.dataset||{};
     if(t.tagName==='INPUT')return;
+    if(e.pointerType==='touch'&&!e.isPrimary)return;
     if(VW.armed){
       const {mx,my}=toMMpt(wsPt(svg,e)); const h=vHit(c,mx,my);
       if(h){const k=VW.armed;VW.armed=null;wsBuildLib();vDropItem(c.id,h.id,k,h.lx,h.ly);}
@@ -2183,6 +2246,7 @@ function wsBindCanvas(c){
         const tgt=ds.sep?svg.querySelectorAll(`[data-sep="${ds.sep}"]`):[t];
         tgt.forEach(el=>el.setAttribute('transform',isX?`translate(${moved},0)`:`translate(0,${moved})`));};
       const up=()=>{t.removeEventListener('pointermove',mv);t.removeEventListener('pointerup',up);t.removeEventListener('pointercancel',up);
+        if(VW.pinched){wsRender();return;}
         const mm=Math.round(moved/g.s);
         if(Math.abs(moved)>=3){ if(ds.sep){c._sel='s:'+ds.sep;vDragSep(c,ds.sep,mm);} else {c._sel='r:'+ds.rod;vDragRod(c,+ds.rod,mm);} }
         else vSelect(c.id,ds.sep?'s:'+ds.sep:'r:'+ds.rod);};
@@ -2204,6 +2268,60 @@ function wsBindCanvas(c){
     const {mx,my}=toMMpt(wsPt(svg,e)); const h=vHit(c,mx,my);
     if(!h){alert('請放進櫃子裡面的空間');wsRender();return;}
     vDropItem(c.id,h.id,k,h.lx,h.ly);};
+}
+// ════════ 畫布縮放（只放大畫布，不放大整個網頁）════════
+function wsZoomUI(){
+  const el=document.getElementById('ws-zoom'); if(!el)return;
+  el.innerHTML=`<button onclick="wsZoomStep(1/1.25)" aria-label="縮小">−</button><span>${Math.round((VW.zoom||1)*100)}%</span><button onclick="wsZoomStep(1.25)" aria-label="放大">＋</button><button class="fit" onclick="wsZoomFit()">符合畫面</button>`;
+}
+function wsZoomStep(f){wsZoomTo((VW.zoom||1)*f);}
+function wsZoomFit(){const cv=document.getElementById('ws-canvas');VW.zoom=1;wsRender();if(cv){cv.scrollLeft=0;cv.scrollTop=0;}}
+function wsZoomTo(z,fx,fy){
+  const cv=document.getElementById('ws-canvas'); if(!cv)return;
+  z=Math.max(0.5,Math.min(6,z)); const old=VW.zoom||1; if(Math.abs(z-old)<0.005)return;
+  if(fx==null){fx=cv.clientWidth/2;fy=cv.clientHeight/2;}
+  const sl=cv.scrollLeft, st=cv.scrollTop, k=z/old;
+  VW.zoom=z; wsRender();
+  cv.scrollLeft=(sl+fx)*k-fx; cv.scrollTop=(st+fy)*k-fy;
+}
+let _zq=null;
+function wsZoomQueue(z,fx,fy){_zq={z,fx,fy};if(_zq.t)return;_zq.t=requestAnimationFrame(()=>{const q=_zq;_zq=null;wsZoomTo(q.z,q.fx,q.fy);});}
+function wsBindZoom(){
+  const cv=document.getElementById('ws-canvas'); if(!cv||cv._zb)return; cv._zb=1;
+  const rel=e=>{const rc=cv.getBoundingClientRect();return {x:e.clientX-rc.left,y:e.clientY-rc.top};};
+  cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();const p=rel(e);
+    const k=Math.abs(e.deltaY)>=40?0.0022:0.012;
+    wsZoomQueue((_zq?_zq.z:VW.zoom||1)*Math.exp(-Math.max(-200,Math.min(200,e.deltaY))*k),p.x,p.y);},{passive:false});
+  let g0=null; const stageOf=()=>cv.querySelector('.ws-stage');
+  cv.addEventListener('gesturestart',e=>{e.preventDefault();const p=rel(e);g0={z:VW.zoom||1,fx:p.x,fy:p.y};
+    const sg=stageOf();if(sg)sg.style.transformOrigin=`${p.x+cv.scrollLeft-sg.offsetLeft}px ${p.y+cv.scrollTop-sg.offsetTop}px`;},{passive:false});
+  cv.addEventListener('gesturechange',e=>{e.preventDefault();if(!g0)return;const sg=stageOf();
+    const z=Math.max(0.5,Math.min(6,g0.z*e.scale));if(sg)sg.style.transform=`scale(${z/g0.z})`;},{passive:false});
+  cv.addEventListener('gestureend',e=>{e.preventDefault();if(!g0)return;const sg=stageOf();if(sg)sg.style.transform='';
+    const q=g0;g0=null;wsZoomTo(q.z*e.scale,q.fx,q.fy);},{passive:false});
+  const pts=new Map(); let pin=null;
+  cv.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='touch')return;
+    if(pts.size===0)VW.pinched=false;
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){const [a,b]=[...pts.values()];VW.pinched=true;
+      pin={d:Math.hypot(a.x-b.x,a.y-b.y)||1,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,z:VW.zoom||1,sl:cv.scrollLeft,st:cv.scrollTop,sc:1};
+      cv.querySelectorAll('[transform^="translate"]').forEach(el=>el.removeAttribute('transform'));}
+  },true);
+  cv.addEventListener('pointermove',e=>{
+    if(!pts.has(e.pointerId))return; pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pin&&pts.size===2){const [a,b]=[...pts.values()],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+      cv.scrollLeft=pin.sl-(mx-pin.mx); cv.scrollTop=pin.st-(my-pin.my);
+      pin.sc=Math.hypot(a.x-b.x,a.y-b.y)/pin.d;
+      if(!window.GestureEvent){const sg=stageOf();if(sg)sg.style.transform=`scale(${pin.sc})`;}}
+  },true);
+  const end=e=>{
+    if(!pts.has(e.pointerId))return; pts.delete(e.pointerId);
+    if(pin&&pts.size<2){const q=pin;pin=null;
+      if(!window.GestureEvent){const sg=stageOf();if(sg)sg.style.transform='';
+        if(Math.abs(q.sc-1)>0.03){const rc=cv.getBoundingClientRect();wsZoomTo(q.z*q.sc,q.mx-rc.left,q.my-rc.top);}}}
+  };
+  cv.addEventListener('pointerup',end,true); cv.addEventListener('pointercancel',end,true);
 }
 // 右側屬性
 function wsProps(c){
@@ -2339,17 +2457,27 @@ function xpDel(cid,i){const c=vCab(cid);c.extraParts.splice(i,1);xpCommit(c);}
 // ── 自動存檔（重新整理不會不見）──
 const SAVE_KEY='caiEditor_v2';
 let _saveT=null;
-function saveState(){
+function saveState(now){
   clearTimeout(_saveT);
-  _saveT=setTimeout(()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify({
-    unit,cabinets,nextId,
+  const w=()=>{_saveT=null;try{localStorage.setItem(SAVE_KEY,JSON.stringify({
+    unit,cabinets,nextId,curCase:CASE.cur,dirty:CASE.dirty,
     proj:{name:document.getElementById('proj-name').value,designer:document.getElementById('proj-designer').value,
-      date:document.getElementById('proj-date').value,level:document.getElementById('proj-level').value}}));}catch(e){}},400);
+      date:document.getElementById('proj-date').value,level:document.getElementById('proj-level').value}}));}catch(e){}};
+  if(now)w(); else _saveT=setTimeout(w,400);
+  window._saveFlush=w;
 }
+window.addEventListener('pagehide',()=>{if(_saveT&&window._saveFlush)window._saveFlush();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&_saveT&&window._saveFlush)window._saveFlush();});
 function loadState(){
   try{
     const raw=localStorage.getItem(SAVE_KEY); if(!raw)return false;
     const s=JSON.parse(raw); if(!s||!Array.isArray(s.cabinets))return false;
+    CASE.cur=s.curCase||null; CASE.dirty=!!s.dirty;
+    return applyState(s);
+  }catch(e){return false;}
+}
+function applyState(s){
+  try{
     cabinets=s.cabinets; nextId=s.nextId||(cabinets.reduce((m,c)=>Math.max(m,c.id),0)+1);
     const p=s.proj||{};
     document.getElementById('proj-name').value=p.name||'';
@@ -2363,22 +2491,162 @@ function loadState(){
   }catch(e){return false;}
 }
 function clearAll(){
-  if(!confirm('清空所有櫃體與案場資料？'))return;
-  cabinets=[];nextId=1;
+  if(!confirm('清空所有櫃體與案場資料？（已儲存的案場不受影響）'))return;
+  cabinets=[];nextId=1;CASE.cur=null;
   ['proj-name','proj-designer'].forEach(i=>document.getElementById(i).value='');
   renderAll();
 }
 
+// ════════ 案場管理：儲存 / 開啟 / 複製 / 刪除 / 匯出匯入 ════════
+const CASES_KEY='caiEditor_cases';
+const CASE={cur:null,dirty:false,loading:false};
+function casesAll(){try{return JSON.parse(localStorage.getItem(CASES_KEY)||'{}')||{};}catch(e){return {};}}
+function casesPut(o){try{localStorage.setItem(CASES_KEY,JSON.stringify(o));return true;}
+  catch(e){alert('瀏覽器儲存空間滿了。請先「匯出備份」，再刪除一些舊案場。');return false;}}
+function caseSnap(){return {unit,nextId,cabinets:JSON.parse(JSON.stringify(cabinets)),
+  proj:{name:document.getElementById('proj-name').value,designer:document.getElementById('proj-designer').value,
+    date:document.getElementById('proj-date').value,level:document.getElementById('proj-level').value}};}
+function caseFmt(t){if(!t)return '';const d=new Date(t);const p=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;}
+function caseToast(msg){let t=document.getElementById('case-toast');
+  if(!t){t=document.createElement('div');t.id='case-toast';document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200);}
+function caseIndicator(){
+  const el=document.getElementById('case-ind'); if(!el)return;
+  const all=casesAll(), c=CASE.cur&&all[CASE.cur];
+  if(!c){el.innerHTML=cabinets.length?'<span class="ci-warn">● 尚未儲存成案場</span>':'';return;}
+  el.innerHTML=`<b>${c.name}</b> ${CASE.dirty?'<span class="ci-warn">● 有變更未儲存</span>':'<span class="ci-ok">✓ 已儲存</span>'}`;
+}
+function caseSave(asNew){
+  let name=(document.getElementById('proj-name').value||'').trim();
+  const all=casesAll();
+  if(!name||asNew){
+    const n=prompt(asNew?'另存新案場，請輸入案場名稱':'請輸入案場名稱',name||'');
+    if(n===null)return; name=n.trim(); if(!name){alert('案場名稱不能空白');return;}
+    document.getElementById('proj-name').value=name;
+  }
+  let id=(!asNew&&CASE.cur&&all[CASE.cur])?CASE.cur:null;
+  if(!id){
+    const same=Object.entries(all).find(([k,v])=>v.name===name);
+    if(same&&!asNew&&confirm(`已經有叫「${name}」的案場，要覆蓋它嗎？\n按「取消」會另外存一份。`))id=same[0];
+  }
+  if(!id)id='c'+Date.now().toString(36);
+  const prev=all[id]||{};
+  all[id]={...caseSnap(),name,createdAt:prev.createdAt||Date.now(),savedAt:Date.now()};
+  if(!casesPut(all))return;
+  CASE.cur=id; CASE.dirty=false; saveState(true); caseIndicator();
+  caseToast(`已儲存「${name}」`); if(document.getElementById('case-modal').classList.contains('on'))caseModalRender();
+}
+function caseLeaveOk(){
+  if(!CASE.dirty||!cabinets.length)return true;
+  return confirm('目前的內容有變更還沒儲存，開啟後會被取代。\n確定要繼續嗎？\n（想保留請先按「取消」，再按「💾 儲存」）');
+}
+function caseOpen(id){
+  const all=casesAll(), c=all[id]; if(!c)return;
+  if(CASE.cur!==id&&!caseLeaveOk())return;
+  CASE.loading=true;
+  applyState(JSON.parse(JSON.stringify(c)));
+  CASE.cur=id; renderAll(); CASE.dirty=false; CASE.loading=false; saveState(true); caseIndicator();
+  caseModalClose(); caseToast(`已開啟「${c.name}」`);
+}
+function caseNew(){
+  if(!caseLeaveOk())return;
+  CASE.loading=true;
+  cabinets=[];nextId=1;CASE.cur=null;
+  ['proj-name','proj-designer'].forEach(i=>document.getElementById(i).value='');
+  renderAll(); CASE.dirty=false; CASE.loading=false; saveState(true); caseIndicator();
+  caseModalClose(); caseToast('已開新案場');
+}
+function caseDup(id){
+  const all=casesAll(), c=all[id]; if(!c)return;
+  const nid='c'+Date.now().toString(36);
+  all[nid]={...JSON.parse(JSON.stringify(c)),name:c.name+'（複製）',createdAt:Date.now(),savedAt:Date.now()};
+  all[nid].proj={...(all[nid].proj||{}),name:all[nid].name};
+  if(casesPut(all)){caseModalRender();caseToast('已複製');}
+}
+function caseDel(id){
+  const all=casesAll(), c=all[id]; if(!c)return;
+  if(!confirm(`刪除案場「${c.name}」？刪除後無法復原。`))return;
+  delete all[id]; casesPut(all);
+  if(CASE.cur===id){CASE.cur=null;CASE.dirty=true;}
+  caseModalRender(); caseIndicator();
+}
+function caseRename(id){
+  const all=casesAll(), c=all[id]; if(!c)return;
+  const n=prompt('新的案場名稱',c.name); if(n===null||!n.trim())return;
+  c.name=n.trim(); c.proj={...(c.proj||{}),name:c.name}; casesPut(all);
+  if(CASE.cur===id)document.getElementById('proj-name').value=c.name;
+  caseModalRender(); caseIndicator();
+}
+function caseExport(){
+  const data={app:'系統櫃才數編輯器',version:1,exportedAt:Date.now(),cases:casesAll()};
+  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`系統櫃案場備份_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}.json`;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+  caseToast('已匯出備份檔');
+}
+function caseImport(file){
+  if(!file)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const d=JSON.parse(rd.result); const inc=d.cases||d;
+      if(!inc||typeof inc!=='object')throw 0;
+      const all=casesAll(); let add=0,upd=0,skip=0;
+      Object.entries(inc).forEach(([k,v])=>{
+        if(!v||!Array.isArray(v.cabinets)){skip++;return;}
+        if(!all[k]){all[k]=v;add++;}
+        else if((v.savedAt||0)>(all[k].savedAt||0)){all[k]=v;upd++;}
+        else skip++;
+      });
+      if(casesPut(all)){caseModalRender();alert(`匯入完成：新增 ${add} 個、更新 ${upd} 個${skip?`、略過 ${skip} 個（已是最新）`:''}`);}
+    }catch(e){alert('這個檔案不是案場備份檔，無法匯入');}
+  };
+  rd.readAsText(file);
+}
+function caseModalOpen(){document.getElementById('case-modal').classList.add('on');caseModalRender();
+  setTimeout(()=>{const q=document.getElementById('case-q');if(q)q.focus();},50);}
+function caseModalClose(){document.getElementById('case-modal').classList.remove('on');}
+function caseModalRender(){
+  const all=casesAll(), q=((document.getElementById('case-q')||{}).value||'').trim().toLowerCase();
+  const list=Object.entries(all).sort((a,b)=>(b[1].savedAt||0)-(a[1].savedAt||0))
+    .filter(([k,v])=>!q||(v.name||'').toLowerCase().includes(q)||((v.proj||{}).designer||'').toLowerCase().includes(q));
+  const box=document.getElementById('case-list');
+  box.innerHTML=list.length?list.map(([k,v])=>`<div class="case-row ${k===CASE.cur?'cur':''}">
+      <div class="case-main" onclick="caseOpen('${k}')">
+        <div class="case-name">${v.name}${k===CASE.cur?' <em>目前</em>':''}</div>
+        <div class="case-meta">${(v.proj||{}).designer?'設計師 '+v.proj.designer+' · ':''}${(v.cabinets||[]).length} 個櫃體 · 儲存於 ${caseFmt(v.savedAt)}</div>
+      </div>
+      <div class="case-act">
+        <button onclick="caseOpen('${k}')">開啟</button>
+        <button onclick="caseRename('${k}')">改名</button>
+        <button onclick="caseDup('${k}')">複製</button>
+        <button class="del" onclick="caseDel('${k}')">刪除</button>
+      </div></div>`).join('')
+    :`<div class="case-empty">${q?'找不到符合的案場':'還沒有儲存的案場。<br>填好案場名稱，按上面的「💾 儲存目前案場」就會出現在這裡。'}</div>`;
+  document.getElementById('case-count').textContent=Object.keys(all).length+' 個案場';
+}
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S')){e.preventDefault();caseSave(false);}
+  if(e.key==='Escape'&&document.getElementById('case-modal').classList.contains('on'))caseModalClose();
+});
+window.addEventListener('beforeunload',e=>{if(CASE.dirty&&cabinets.length&&CASE.cur){e.preventDefault();e.returnValue='';}});
 document.addEventListener('keydown',e=>{
   if(!VW.cid)return;
+  if((e.ctrlKey||e.metaKey)&&['=','+','-','0'].includes(e.key)){e.preventDefault();if(e.key==='0')wsZoomFit();else wsZoomStep(e.key==='-'?1/1.25:1.25);return;}
   const tag=(e.target.tagName||'').toLowerCase(); if(tag==='input'||tag==='select'||tag==='textarea')return;
   if(e.key==='Escape'){ if(VW.armed){VW.armed=null;wsBuildLib();wsRender();} else wsClose(); }
   if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();vDeleteSel(VW.cid);}
 });
 let _wsRT=null; window.addEventListener('resize',()=>{if(!VW.cid)return;clearTimeout(_wsRT);_wsRT=setTimeout(wsRender,150);});
 // init
+CASE.loading=true;
 loadState();
 renderAll();
+CASE.loading=false;
+caseIndicator();
 </script>
 </body>
 </html>
